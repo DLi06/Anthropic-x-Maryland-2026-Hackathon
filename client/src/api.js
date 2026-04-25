@@ -14,6 +14,19 @@ export async function fetchFunding(memberId, name) {
   return res.json();
 }
 
+export async function searchNodes(query) {
+  if (!query || query.length < 2) return [];
+  const res = await fetch(`${BASE}/graph/search?q=${encodeURIComponent(query)}`);
+  if (!res.ok) return [];
+  return res.json();
+}
+
+export async function fetchNode(type, id) {
+  const res = await fetch(`${BASE}/graph/node/${type}/${id}`);
+  if (!res.ok) return null;
+  return res.json();
+}
+
 export async function streamInsight(node, neighbors, onChunk, onDone) {
   const res = await fetch(`${BASE}/ai/insight`, {
     method: "POST",
